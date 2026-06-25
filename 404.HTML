@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Lost in Code</title>
+    <style>/* --- Global Reset & Base Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1a1d20;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 80px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background ambient glow effect */
+body::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(163, 216, 142, 0.15) 0%, transparent 70%);
+    z-index: -1;
+}
+
+/* --- Navigation / Outer Elements --- */
+.top-nav {
+    font-size: 14px;
+}
+
+.top-nav a {
+    color: #8a8d90;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.top-nav a:hover {
+    color: #ffffff;
+}
+
+.top-nav .separator {
+    color: #40454b;
+    margin: 0 10px;
+}
+
+.back-arrow {
+    position: absolute;
+    top: 40px;
+    right: 80px;
+    color: #ffffff;
+    font-size: 24px;
+    text-decoration: none;
+    transition: transform 0.3s;
+}
+
+.back-arrow:hover {
+    transform: translateX(-5px);
+}
+
+/* --- Layout Container --- */
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    max-width: 1200px;
+    margin: auto;
+    width: 100%;
+    gap: 40px;
+}
+
+/* --- Left Side: Standalone Image Layout --- */
+.graphic-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-wrapper {
+    max-width: 380px; /* Controls frame size for standalone graphic symmetry */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.4));
+}
+
+/* --- Right Side: Content Card --- */
+.content-card {
+    flex: 1;
+    max-width: 460px;
+    background-color: #212529;
+    padding: 50px 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.content-card h1 {
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 24px;
+}
+
+.content-card p {
+    color: #a0a5aa;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+/* --- Action Button styling --- */
+.btn-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: transparent;
+    border: 1px solid #6c757d;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 6px 6px 6px 24px;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 15px;
+    min-width: 240px;
+    transition: border-color 0.3s;
+}
+
+.btn-home:hover {
+    border-color: #b5e3a5;
+}
+
+.btn-arrow {
+    background-color: #b5e3a5;
+    color: #1a1d20;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+
+/* --- Footer Layout --- */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.contact-info .label {
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #495057;
+}
+
+.contact-info .email {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* --- Breakpoints / Mobile Responsiveness --- */
+@media (max-width: 900px) {
+    body {
+        padding: 30px;
+    }
+    .container {
+        flex-direction: column;
+        text-align: center;
+        margin: 60px auto;
+    }
+    .back-arrow {
+        top: 30px;
+        right: 30px;
+    }
+    .footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    .image-wrapper {
+        max-width: 280px;
+    }
+}
+</style>
+  
+</head>
+<body>
+
+
+    <div class="top-nav">
+        <a href="#">Terms & Conditions</a>
+        <span class="separator">|</span>
+        <a href="#">Privacy Notice</a>
+    </div>
+
+    <a href="#" class="back-arrow">&#8592;</a>
+
+    <main class="container">
+        
+        <div class="graphic-section">
+            <div class="image-wrapper">
+                <img src="https://html.rometheme.net/recode/image/img30.png" alt="Lost Character Graphic">
+            </div>
+        </div>
+
+        <div class="content-card">
+            <h1>Lost in<br>Code?</h1>
+            <p>We can't find the page you're looking for, but don't worry, let's get you back on track!</p>
+            
+            <a href="#" class="btn-home">
+                <span>Back to Homepage</span>
+                <span class="btn-arrow">&#8594;</span>
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="contact-info">
+            <span class="label">Keep In Touch</span>
+            <a href="mailto:hello@domainsite.com" class="email">hello@domainsite.com</a>
+        </div>
+        <div class="copyright">
+            &copy; Copyright 2026. All Rights Reserved Rometheme Studio
+        </div>
+    </footer>
+
+</body>
+</html>

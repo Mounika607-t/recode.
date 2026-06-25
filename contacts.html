@@ -1,0 +1,861 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recode - Contact Us</title>
+    <style>
+        /* --- GLOBAL RESET & THEME --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #0c0d0e;
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- STICKY HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 80px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(12, 13, 14, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav {
+            display: flex;
+            gap: 35px;
+        }
+
+        .dropdown{
+    position: relative;
+}
+
+.dropdown-content{
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #111;
+    min-width: 180px;
+    border-radius: 8px;
+    z-index: 1000;
+}
+
+.dropdown-content a{
+    display: block;
+    padding: 12px 15px;
+    color: white;
+}
+
+.dropdown:hover .dropdown-content{
+    display: block;
+}
+
+
+        .nav a {
+            color: #b3b3b3;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav a:hover, .nav a.active-link {
+            color: #9EF17A;
+        }
+
+        /* --- BUTTONS & HOVER SLIDE-LOOP ANIMATIONS --- */
+        .btns {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+       
+        .signup {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 12px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            display: inline-block;
+            overflow: hidden;
+            position: relative;
+            background-color: transparent;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .signup span, .login span {
+            display: inline-block;
+        }
+
+        .signup:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .signup:hover span {
+            animation: textSlideLoop 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .login {
+            color: #000000;
+            text-decoration: none;
+            background-color: #d7ff8b;
+            padding: 12px 32px;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            overflow: hidden;
+            position: relative;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .login:hover {
+            background-color: #beed6b;
+        }
+
+        .login:hover span {
+            animation: textSlideLoop 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes textSlideLoop {
+            0% { transform: translateX(0); opacity: 1; }
+            49% { transform: translateX(100%); opacity: 0; }
+            50% { transform: translateX(-100%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 85vh; 
+            padding: 40px 80px;
+            background: radial-gradient(circle at 80% 20%, rgba(158, 241, 122, 0.08) 0%, transparent 50%);
+            gap: 40px;
+        }
+
+        .left {
+            flex: 1;
+            max-width: 500px;
+            animation: staticSlideInLeft 1s ease-out forwards;
+        }
+
+        .left h1 {
+            font-size: 72px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.1;
+        }
+
+        .left h1 span {
+            color: #9EF17A;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 40px;
+            padding: 6px;
+            width: max-content;
+        }
+
+        .breadcrumb button {
+            border: none;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .breadcrumb .active {
+            background: #9EF17A;
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .right {
+            flex: 1.2; 
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            animation: staticFadeInRight 1.2s ease-out forwards;
+        }
+
+        .right img {
+            width: 100%;
+            max-width: 650px; 
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* --- PURE CSS SCROLL-TRIGGERED TIMELINE DRIVERS --- */
+        .scroll-slide-left, .scroll-slide-right {
+            /* Attaches the animation to the element's entrance into viewport frame */
+            animation-timeline: view();
+            animation-range: entry 0% cover 35%; /* Smoothly ends animation as it passes 35% of page */
+            animation-fill-mode: both;
+        }
+
+        .scroll-slide-left {
+            animation-name: scrollInFromLeft;
+        }
+
+        .scroll-slide-right {
+            animation-name: scrollInFromRight;
+        }
+
+        /* --- CSS SCROLL KEYFRAMES (UP & DOWN DYNAMIC REPEAT) --- */
+        @keyframes scrollInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scrollInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Hero Entry Keyframes */
+        @keyframes staticSlideInLeft {
+            from { opacity: 0; transform: translateX(-60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes staticFadeInRight {
+            from { opacity: 0; transform: translateX(60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-section {
+            padding: 100px 80px;
+            background-color: #111214;
+        }
+
+        .container {
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            flex: 1.3;
+            background: #17191c;
+            padding: 50px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .subtitle {
+            color: #9EF17A;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .contact-form h1 {
+            font-size: 44px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .contact-form p {
+            color: #a0a5ad;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        form input,
+        form select,
+        form textarea {
+            width: 100%;
+            background: #1e2125;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 18px;
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .row input {
+            flex: 1;
+        }
+
+        textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        form button {
+            background: #9EF17A;
+            color: #000000;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        form button:hover {
+            background: #84dc60;
+            transform: translateY(-2px);
+        }
+
+        .contact-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .map {
+            overflow: hidden;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: #17191c;
+            height: 280px;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .info-card {
+            background: #17191c;
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .info-item {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .icon {
+            width: 54px;
+            height: 54px;
+            background: #1e2125;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #9EF17A;
+        }
+
+        .info-item h3 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .info-item p {
+            color: #a0a5ad;
+        }
+
+        /* --- FAQ SECTION --- */
+        .faq-section {
+            max-width: 1300px;
+            margin: auto;
+            padding: 100px 80px;
+        }
+
+        .faq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 50px;
+        }
+
+        .faq-header h1 {
+            font-size: 54px;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        .faq-header p {
+            max-width: 450px;
+            color: #a0a5ad;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .faq-card {
+            background: #111214;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .faq-question span:first-child {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .faq-card .faq-icon {
+            color: #9EF17A;
+            font-size: 24px;
+        }
+
+        .faq-card.active {
+            border-color: #9EF17A;
+        }
+
+        .faq-card.active .faq-question span:first-child {
+            color: #9EF17A;
+        }
+
+        .faq-answer {
+            margin-top: 20px;
+            color: #a0a5ad;
+            font-size: 16px;
+            line-height: 1.6;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 15px;
+        }
+
+        /* --- FOOTER REGISTRATION HUB MAP --- */
+        .container {
+            margin: 0 auto 80px auto;
+            max-width: 1300px;
+            background: radial-gradient(circle at center, rgba(158, 241, 122, 0.05) 0%, transparent 60%), #111214;
+            border-radius: 40px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .container .left {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .links {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .links a {
+            color: #6c727c;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .links a:hover { color: #ffffff; }
+
+        .menu-wrapper {
+            display: flex;
+            gap: 60px;
+        }
+
+        .menu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .menu-grid p {
+            color: #a0a5ad;
+            font-size: 16px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .menu-grid p:hover { color: #9EF17A; }
+
+        .illustration {
+            margin-top: 5px;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .illustration img {
+            max-width: 100%;
+            height: auto;
+            max-height: 380px;
+            object-fit: contain;
+        }
+
+        .container .right {
+            padding: 60px;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-card h2 {
+            font-size: 54px;
+            margin-bottom: 30px;
+            line-height: 1.2;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        input, select {
+            width: 100%;
+            background: #17191c;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 30px;
+            padding: 18px 24px;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input::placeholder {
+            color: #5d636d;
+        }
+
+        select {
+            appearance: none;
+            cursor: pointer;
+            color: #5d636d;
+        }
+
+        form button {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 30px;
+            background: #9EF17A;
+            color: #000000;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        form button:hover { background: #9EF17A; }
+
+        /* --- RESPONSIVE MEDIA BREAKPOINTS --- */
+        @media(max-width: 991px){
+            header { padding: 20px 40px; }
+            .hero, .pricing-wrapper, .faq-section, .container {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 40px;
+            }
+            .faq-section .left, .faq-section .right { width: 100%; }
+            .hero-img { justify-content: center; }
+            .content h1, .content h2 { font-size: 48px; }
+            .breadcrumb, form button { margin: 0 auto; }
+            .container .left, .container .right { padding: 40px; border-left: none; }
+            .menu-wrapper { justify-content: center; }
+            .illustration { justify-content: center; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="https://html.rometheme.net/recode/image/logo.png" alt="Recode Logo">
+        </div>
+        <div class="nav">
+            <a href="http://127.0.0.1:3000/home.html?vscode-livepreview=true">Home</a>
+             <div class="dropdown">
+                <a href="http://127.0.0.1:3000/about.html?vscode-livepreview=true">About</a>
+                <div class="dropdown-content">
+                    <a href="http://127.0.0.1:3000/Career%20Support.html?vscode-livepreview=true">career support</a>
+                    <a href="http://127.0.0.1:3000/Frequently%20Asked%20Question.html?vscode-livepreview=true">FAQs</a>
+                    <a href="http://127.0.0.1:3000/404.HTML?vscode-livepreview=true">404</a>
+                </div>
+            </div>
+            <div class="dropdown">
+            <a href="http://127.0.0.1:3000/bootcamp.html?vscode-livepreview=true">Bootcamp</a>
+            <div class="dropdown-content">
+                    <a href="http://127.0.0.1:3000/Bootcamp%20Program.html?vscode-livepreview=true">Bootcamps</a>
+                    <a href="http://127.0.0.1:3000/bootcamp.html?vscode-livepreview=true">Bootcamp.Details</a>
+                    
+                </div>
+            </div>
+            <a href="http://127.0.0.1:3000/mentors.html?vscode-livepreview=true">Mentors</a>
+            <a href="http://127.0.0.1:3000/pricing.html?vscode-livepreview=true">Pricing</a>
+           <div class="dropdown">
+            <a href="http://127.0.0.1:3000/blog.html?vscode-livepreview=true">Blog</a>
+            <div class="dropdown-content">
+                    <a href="http://127.0.0.1:3000/blog.html?vscode-livepreview=true">Last article</a>
+                    <a href="http://127.0.0.1:3000/single.html?vscode-livepreview=true">Single post</a>
+                    
+                </div>
+            </div>
+            <a href="http://127.0.0.1:3000/contacts.html?vscode-livepreview=true">Contact</a>
+        </div>
+        <div class="btns">
+            <a href="http://127.0.0.1:3000/bootcamp.html?vscode-livepreview=true" class="signup"><span>Sign Up</span></a>
+            <a href="http://127.0.0.1:3000/bootcamp.html?vscode-livepreview=true" class="login"><span>Login</span></a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="left">
+            <h1><span>Contact</span> Us</h1>
+            <div class="breadcrumb">
+                <button>Home</button>
+                <button class="active">Contact Us</button>
+            </div>
+        </div>
+        <div class="right">
+            <img src="https://html.rometheme.net/recode/image/img_banner.png" alt="Graphics Illustration">
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            
+            <div class="contact-form scroll-slide-left">
+                <span class="subtitle">Get in Touch</span>
+                <h1>Let's Chat About Your Coding Journey</h1>
+                <p>Have questions or need more information? Reach out to our team, and we'll be happy to assist you!</p>
+                
+                <form onsubmit="event.preventDefault();">
+                    <input type="text" placeholder="Your Full Name" required>
+                    <div class="row">
+                        <input type="email" placeholder="Your E-mail" required>
+                        <input type="text" placeholder="Your Phone Number">
+                    </div>
+                    <select>
+                        <option>Subject</option>
+                        <option>Web Development</option>
+                        <option>UI/UX Design</option>
+                        <option>Support</option>
+                    </select>
+                    <textarea placeholder="Your Message" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+
+            <div class="contact-info scroll-slide-right">
+                <div class="map">
+                    <iframe src="https://maps.google.com/maps?q=London&t=&z=13&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+                </div>
+                <div class="info-card">
+                    <div class="info-item">
+                        <div class="icon">📍</div>
+                        <div>
+                            <h3>Address</h3>
+                            <p>KLLG St, No.99, Pku City, ID 28289</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon">📞</div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+1 (212) 555-1212</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon">✉</div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>hello@domainsite.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="faq-header scroll-slide-left">
+            <div>
+                <span class="subtitle">FAQs</span>
+                <h1>Got Questions?<br>We Have Answers!</h1>
+            </div>
+            <p>Get answers to common questions before starting your learning journey.</p>
+        </div>
+
+        <div class="faq-grid">
+            <div class="faq-card scroll-slide-left">
+                <div class="faq-question">
+                    <span>How long does the bootcamp program take?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+            </div>
+            <div class="faq-card scroll-slide-right">
+                <div class="faq-question">
+                    <span>Do I need prior coding experience to join the bootcamp?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+            </div>
+            <div class="faq-card scroll-slide-left">
+                <div class="faq-question">
+                    <span>Do you offer job placement support after I graduate?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+            </div>
+
+            <div class="faq-card active scroll-slide-right">
+                <div class="faq-question">
+                    <span>Do I need to bring my own laptop for the bootcamp?</span>
+                    <span class="faq-icon">−</span>
+                </div>
+                <div class="faq-answer">
+                    Yes, you will need a laptop to complete assignments and projects. We recommend using a laptop with at least 8GB of RAM and a modern processor for the best experience.
+                </div>
+            </div>
+
+            <div class="faq-card active scroll-slide-left">
+                <div class="faq-question">
+                    <span>Do I need prior coding experience to join the bootcamp?</span>
+                    <span class="faq-icon">−</span>
+                </div>
+                <div class="faq-answer">
+                    No, you don't need prior coding experience to join our bootcamp. Our programs are designed for beginners, and we provide all the foundational training you need.
+                </div>
+            </div>
+
+            <div class="faq-card scroll-slide-right">
+                <div class="faq-question">
+                    <span>How long does the bootcamp program take?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <footer class="container scroll-fade-up">
+        <div class="left">
+            <div>
+                <div class="links">
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Notice</a>
+                </div>
+                <div class="menu-wrapper">
+                    <div class="menu-grid">
+                        <p>Home</p>
+                        <p>About</p>
+                        <p>Bootcamp</p>
+                        <p>Mentors</p>
+                        <p>Pricing</p>
+                        <p>Blog</p>
+                        <p>Contact Us</p>
+                    </div>
+                    <div class="menu-grid">
+                        <p>Facebook</p>
+                        <p>Instagram</p>
+                        <p>Twitter</p>
+                        <p>LinkedIn</p>
+                    </div>
+                </div>
+            </div>
+            <div class="illustration">
+                <img src="https://html.rometheme.net/recode/image/img_banner.png" alt="Recode Platform Concept Art">
+            </div>
+        </div>
+
+         
+        <div class="right">
+
+            <div class=" logo illustration">
+                <img src="https://html.rometheme.net/recode/image/logo.png" alt="logo">
+            </div>
+            <div class="form-card">
+                <h2>Start Your Career Today!</h2>
+                <form action="#" method="POST">
+                    <input type="text" placeholder="Your Full Name" required>
+                    <input type="email" placeholder="Your E-mail" required>
+                    <input type="tel" placeholder="Your Phone Number" required>
+                    <select required>
+                        <option value=" disabled selected">Select Bootcamp Program</option>
+                        <option value="beginner">Beginner Web Development</option>
+                        <option value="pro">Full-Stack Bootcamp Pro</option>
+                        <option value="ultimate">Ultimate Career Immersive</option>
+                    </select>
+                    <button type="submit">Register Now</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

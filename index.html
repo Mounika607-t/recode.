@@ -1,0 +1,1521 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recode - Bootcamp Details</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0c1013; 
+            font-family: Arial, sans-serif;  
+            color: white;
+            overflow-x: hidden; 
+        }
+
+        /* --- STICKY HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 80px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(12, 13, 14, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav {
+            display: flex;
+            gap: 35px;
+        }
+
+        .dropdown{
+    position: relative;
+}
+
+.dropdown-content{
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #111;
+    min-width: 180px;
+    border-radius: 8px;
+    z-index: 1000;
+}
+
+.dropdown-content a{
+    display: block;
+    padding: 12px 15px;
+    color: white;
+}
+
+.dropdown:hover .dropdown-content{
+    display: block;
+}
+
+
+        .nav a {
+            color: #b3b3b3;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav a:hover, .nav a.active-link {
+            color: #9EF17A;
+        }
+
+        /* --- BUTTONS & HOVER SLIDE-LOOP ANIMATIONS --- */
+        .btns {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+       
+        .signup {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 12px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            display: inline-block;
+            overflow: hidden;
+            position: relative;
+            background-color: transparent;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .signup span, .login span {
+            display: inline-block;
+        }
+
+        .signup:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .signup:hover span {
+            animation: textSlideLoop 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .login {
+            color: #000000;
+            text-decoration: none;
+            background-color: #d7ff8b;
+            padding: 12px 32px;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            overflow: hidden;
+            position: relative;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .login:hover {
+            background-color: #beed6b;
+        }
+
+        .login:hover span {
+            animation: textSlideLoop 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes textSlideLoop {
+            0% { transform: translateX(0); opacity: 1; }
+            49% { transform: translateX(100%); opacity: 0; }
+            50% { transform: translateX(-100%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+
+
+        /* --- Hero & Entrance Animations --- */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 100px 80px;
+            min-height: 80vh;
+        }
+
+        .content {
+            opacity: 0;
+            transform: translateX(-100px);
+            animation: slideInLeft 1s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+            animation-delay: 0.1s;
+        }
+
+        .hero .content h1 {
+            color: #d7ff8b;
+            font-size: 68px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .content h2 {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 60px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 40px;
+        }
+
+        /* --- Updated Breadcrumbs Style from image_17.png --- */
+        .breadcrumbs {
+            display: inline-flex;
+            align-items: center;
+            background-color: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3); /* Thin light border capsule */
+            border-radius: 20px;
+            padding: 4px 6px;
+            font-size: 14px;
+            gap: 0;
+        }
+
+        .breadcrumbs span {
+            padding: 6px 14px;
+            border-radius: 16px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Highlighted/active state (Lime background, dark text) */
+        .breadcrumbs span.active {
+            background-color: #d7ff8b;
+            color: black;
+            font-weight: 600;
+        }
+
+        /* Right Image Setup */
+        .hero-img {
+            opacity: 0;
+            transform: translateX(100px);
+            animation: slideInRight 1s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+            animation-delay: 0.1s;
+        }
+             
+        .hero-img img {
+            width: 620px;
+            display: block;
+            height: auto;
+        }
+
+        /* KEYFRAMES */
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* MAIN SECTION */
+
+.bootcamp{
+    max-width:1500px;
+    margin:auto;
+    padding:50px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:start;
+}
+
+/* IMAGE */
+
+.video-box{
+    position:relative;
+}
+
+.video-box img{
+    width:100%;
+    height: 900px;
+    border-radius:20px;
+    display:block;
+}
+
+.play-btn{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:90px;
+    height:90px;
+    border:3px solid #fff;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    cursor:pointer;
+    backdrop-filter:blur(5px);
+}
+
+/* CONTENT */
+
+.subtitle{
+    color:#9ef7a6;
+    font-size:28px;
+}
+
+.content h1{
+    font-size:20px;
+    line-height:1.1;
+    margin:25px 0;
+    max-width:700px;
+}
+
+.content > p{
+    color:#cfcfcf;
+    font-size:12px;
+    line-height:1.7;
+    margin-bottom:50px;
+} slide-in
+
+/* CARDS */ 
+
+/* ==================== 1. CARDS GRID CONTAINER ==================== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+/* ==================== 2. CARD BASE STYLE & MOVING BORDER ==================== */
+.card {
+    background: black;
+    border-radius: 25px;
+    padding: 45px 35px;
+    text-align: center;
+    height: 180px;
+    color: white;
+    display: grid;
+    position: relative;
+    overflow: hidden; /* Keeps the moving border trail clipped inside the rounded corners */
+    
+    /* Smooth color transition for hover */
+    transition: color 0.3s ease, border-color 0.5s ease;
+}
+
+/* Creating the rotating light trail border background effect */
+.card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    /* A subtle green light trail spinning on a dark translucent background */
+    background: conic-gradient(
+        transparent, 
+        rgba(185, 255, 177, 0.1) 30%, 
+        #b9ffb1 50%, 
+        transparent 70%
+    );
+    animation: rotateBorder 4s linear infinite;
+    z-index: 1;
+}
+
+/* The inner dark mask that covers the center, making the gradient look like a thin border */
+.card::after {
+    content: '';
+    position: absolute;
+    inset: 1px; /* This sets a 1px border thickness */
+    background: black;
+    border-radius: 24px;
+    z-index: 2;
+    transition: background 0.3s ease;
+}
+
+/* Move your text content above the border backgrounds */
+.card h3, .card p {
+    position: relative;
+    z-index: 3;
+}
+
+/* ==================== 3. HOVER EFFECTS ==================== */
+.card:hover {
+    color:black; /* Changes text color on hover */
+   
+}
+
+.card:hover::after {
+    background:#b9ffb1 ; /* Slightly changes inner card shade on hover */
+    color: #000000;
+}
+
+/* ==================== 4. SCROLL ANIMATIONS (ONE BY ONE) ==================== */
+
+/* Left side columns (1st and 3rd cards) */
+.card:nth-child(odd) {
+    animation: slideFromLeft linear both;
+    animation-timeline: view();
+    animation-range: entry 100% cover 30%; 
+}
+
+/* Right side columns (2nd and 4th cards) - Staggered by adjusting range */
+.card:nth-child(even) {
+    animation: slideFromRight linear both;
+    animation-timeline: view();
+    /* By pushing entry to cover 40%, these cards finish slightly later for a 1-by-1 flow */
+    animation-range: entry 100% cover 40%; 
+}
+
+/* Delaying the second row (3rd and 4th cards) further down the page */
+.card:nth-child(3) { animation-range: entry 100% cover 35%; }
+.card:nth-child(4) { animation-range: entry 100% cover 45%; }
+
+
+/* ==================== 5. KEYFRAMES ==================== */
+
+/* Spinning border keyframe */
+@keyframes rotateBorder {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Slide in from Left */
+@keyframes slideFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-150px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Slide in from Right */
+@keyframes slideFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(150px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1200px){
+
+    .bootcamp{
+        grid-template-columns:1fr;
+    }
+
+    .content h1{
+        font-size:55px;
+    }
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        padding:20px;
+        flex-wrap:wrap;
+        gap:20px;
+    }
+
+    .nav-links{
+        gap:15px;
+        flex-wrap:wrap;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    /* Adjust animations to slide alternatingly on mobile stack layout */
+    .card:nth-child(odd) {
+        animation-name: slideFromLeft;
+    }
+    .card:nth-child(even) {
+        animation-name: slideFromRight;
+    }
+
+    .content h1{
+        font-size:42px;
+    }
+
+    .card h3{
+        font-size:30px;
+    }
+}
+
+
+/* --- CSS VARIABLES & BASE THEME --- */
+:root {
+    --lime-green: #d7ff8b;
+    --text-muted: #a0a5ad;
+    --border-dark: #22252a;
+    --card-bg: #111214;
+}
+
+.how-it-works {
+    background-color:black;
+    color: white;
+    padding: 100px 5%;
+    font-family: Arial, sans-serif;
+    overflow: hidden; /* Vital to hide elements sliding from off-screen margins */
+    
+    /* Creates a reliable scroll-tracking context for the container */
+    view-timeline-name: --sectionScroll;
+    view-timeline-axis: block;
+}
+.hiw-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    align-items: center;
+    font-size: 25px;
+}
+
+/* --- LEFT CONTENT CONTAINER ANIMATION --- */
+.hiw-content {
+    /* Binds the entire left column block to the section's scroll position */
+    animation: slideFromLeft linear both;
+    animation-timeline: --sectionScroll;
+    animation-range: entry 10% exit 80%;
+}
+
+.steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.step-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
+}
+
+.step-number {
+    color: var(--lime-green);
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.step-text {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin: 0;
+}
+
+/* --- RIGHT PHOTO CONTAINER ANIMATION --- */
+.hiw-image-box {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    
+    /* Binds the right side picture block to the section's scroll position */
+    animation: slideFromRight linear both;
+    animation-timeline: --sectionScroll;
+    animation-range: entry 10% exit 80%;
+}
+
+.hiw-image-box img {
+    width: 100%;
+    max-height: 650px;
+    object-fit: cover;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* --- PURE CSS SCROLL KEYFRAMES --- */
+@keyframes slideFromLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-200px);
+    }
+    /* Reaches normal position cleanly as you scroll down */
+    50% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideFromRight {
+    0% {
+        opacity: 0;
+        transform: translateX(200px);
+    }
+    /* Reaches normal position cleanly as you scroll down */
+    50% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* --- MOBILE RESPONSIVENESS BREAKPOINT --- */
+@media (max-width: 992px) {
+    .hiw-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .hiw-heading {
+        font-size: 40px;
+    }
+    
+    .hiw-image-box {
+        order: -1; /* Keeps image on top for vertical mobile stacks */
+    }
+
+    .step-item {
+        padding: 20px;
+        gap: 15px;
+    }
+    
+    .step-text {
+        font-size: 16px;
+    }
+}
+
+/* --- HERO CONTAINER DESIGN --- */
+ .bootcamp-hero { 
+    background-color: #0f0f0f;
+    color: #ffffff;
+    padding: 40px 5% 80px 5%;
+    font-family: Arial, sans-serif;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+ } 
+
+/* --- BANNER FRAME SCALING --- */
+.hero-banner-frame {
+    width: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.hero-banner-frame img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- TYPOGRAPHY AND PARAGRAPHS --- */
+.hero-text-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.main-title {
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.summary-paragraph {
+    font-size: 18px;
+    line-height: 1.65;
+    color: #d1d5db; /* Smooth, easily readable light gray text */
+    max-width: 100%;
+    margin: 0;
+}
+
+/* --- MOBILE BREAKPOINT ADJUSTMENTS --- */
+@media (max-width: 768px) {
+    .bootcamp-hero {
+        padding: 20px 4% 50px 4%;
+    }
+    
+    .hero-banner-frame img {
+        height: 300px; /* Scales banner down on mobile viewports */
+    }
+    
+    .main-title {
+        font-size: 36px;
+    }
+    
+    .summary-paragraph {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+  
+
+}
+
+  /* ==========================================================================
+   3. SYLLABUS & SCHEDULE SECTION
+   ========================================================================== */
+.syllabus-section { 
+    padding: 80px 0;
+    border-top: 1px solid #22252a;
+    overflow: hidden; /* Prevents overflow content layout breaks */
+}
+
+.syllabus-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 60px;
+    align-items: flex-start;
+    margin-bottom: 80px;
+}
+
+/* FIXED IMAGE BUGS HERE */
+.syllabus-image-box img {
+    width: 1000;
+    height: auto;
+    max-height: 880px;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4);
+    padding-left: 50px;
+}
+
+.syllabus-title {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 35px;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+}
+
+.accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%; /* Fill available grid space correctly */
+}
+
+.accordion-item {
+    background: #111214;
+    border: 1px solid #22252a;
+    border-radius: 20px;
+    width: 600px;
+    padding: 24px 30px;
+    min-height: 120px;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease;
+}
+
+.accordion-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(158, 241, 122, 0.3);
+}
+
+.accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-main-info {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    width: 200;
+}
+
+.item-number {
+    color: #9EF17A;
+    font-size: 20px;
+    font-weight: 700;
+    font-family: monospace;
+}
+
+.accordion-header h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.accordion-icon::before {
+    content: "+";
+    color: #6c727c;
+    font-size: 24px;
+}
+
+.accordion-item.active {
+    border-color: rgba(158, 241, 122, 0.2);
+}
+
+.accordion-item.active .accordion-header h3 {
+    color: #9EF17A;
+}
+
+.accordion-item.active .accordion-icon::before {
+    content: "−";
+    color: #9EF17A;
+}
+
+/* FIXED ACCORDION WIDTH BUG HERE */
+.accordion-body {
+    margin-top: 8px;
+    margin-right: 0;
+    padding: 35px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.accordion-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.accordion-body ul li {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #a0a5ad;
+    position: relative;
+    padding-left: 20px;
+}
+
+.accordion-body ul li::before {
+    content: "•";
+    color: #9EF17A;
+    font-size: 30px;
+    position: absolute;
+    left: 0;
+    top: -2px;
+}
+
+/* --- Lower Split Details --- */
+.details-grid { 
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    border-top: 1px solid #22252a;
+    padding-top: 80px;
+    padding-left: 50px;
+}
+
+.section-subtitle {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 35px;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+}
+
+.schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.schedule-day-group h4 {
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.schedule-day-group ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.schedule-day-group ul li {
+    font-size: 16px;
+    color: #a0a5ad;
+    line-height: 1.5;
+    position: relative;
+    padding-left: 15px;
+}
+
+.schedule-day-group ul li::before {
+    content: "−";
+    position: absolute;
+    left: 0;
+    color: #6c727c;
+}
+
+.topics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.topic-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.topic-arrow {
+    font-size: 24px;
+    color: #6c727c;
+    line-height: 1;
+    font-weight: bold;
+}
+
+.topic-row.highlighted .topic-arrow {
+    color: #9EF17A;
+}
+
+.topic-row.highlighted .topic-info h4 {
+    color: #9EF17A;
+}
+
+.topic-info h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #ffffff;
+}
+
+.topic-info p {
+    font-size: 16px;
+    color: #a0a5ad;
+    line-height: 1.5;
+}
+
+/* --- GLOBAL RESET --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0b0c0e;
+    font-family: sans-serif;
+}
+
+/* --- NEW INDEPENDENT FOOTER CONTAINER (Guaranteed side-by-side) --- */
+.footer-registration-container {
+    margin: 0 auto 80px auto;
+    max-width: 1300px;
+    background: radial-gradient(circle at center, rgba(158, 241, 122, 0.05) 0%, transparent 60%), #111214;
+    border-radius: 40px;
+    display: grid !important; /* Force layout activation */
+    grid-template-columns: 1.1fr 0.9fr !important; /* Forces side-by-side */
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.footer-registration-container .left {
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.links {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.links a {
+    color: #6c727c;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.links a:hover { color: #ffffff; }
+
+.menu-wrapper {
+    display: flex;
+    gap: 60px;
+}
+
+.menu-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-grid p {
+    color: #a0a5ad;
+    font-size: 16px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.menu-grid p:hover { color: #9EF17A; }
+
+.illustration {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.illustration img {
+    max-width: 100%;
+    height: auto;
+    max-height: 350px;
+    object-fit: contain;
+}
+
+.footer-registration-container .right {
+    padding: 60px;
+    background-color: rgba(255, 255, 255, 0.01);
+    border-left: 1px solid rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-card h2 {
+    font-size: 32px; 
+    margin-bottom: 26px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+input, select {
+    width: 100%;
+    background: #17191c;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 100px; 
+    padding: 15px 24px; 
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+input::placeholder {
+    color: #5d636d;
+}
+
+select {
+    appearance: none;
+    cursor: pointer;
+    color: #5d636d;
+}
+
+form button {
+    width: 150px; 
+    align-self: flex-start; 
+    padding: 14px 24px;
+    border: none;
+    border-radius: 100px; 
+    background: #9EF17A;
+    color: #000000;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+form button:hover { background: #8ae068; }
+
+/* --- HERO SECTION STYLES --- */
+.container {
+    display: block !important;
+}
+
+.hero-section {
+    text-align: center;
+    padding: 120px 20px;
+    background-color: #000000;
+}
+
+.hero-title {
+    color: #9EF17A;
+    font-size: 70px;
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    color: #d0d0d0;
+    font-size: 18px;
+    max-width: 800px;
+    margin: 0 auto 40px;
+}
+
+.btn-get-in-touch {
+    display: inline-block;
+    width: 200px;
+    padding: 18px;
+    background: #d7ff8b;
+    color: black;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.btn-get-in-touch:hover { 
+    transform: translateY(-2px);
+}
+
+/* --- LOWER SPLIT DETAILS --- */
+.details-grid { 
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    border-top: 1px solid #22252a;
+    padding-top: 80px;
+}
+
+.section-subtitle {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 35px;
+    color: #ffffff;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 992px) {
+    .footer-registration-container {
+        grid-template-columns: 1fr !important;
+        text-align: center;
+    }
+    .footer-registration-container .left, 
+    .footer-registration-container .right {
+        padding: 40px 20px;
+        border-left: none;
+    }
+    .hero-title {
+        font-size: 38px;
+    }
+    .menu-wrapper, .illustration {
+        justify-content: center;
+    }
+    form button {
+        align-self: center;
+        margin: 10px auto 0 auto;
+    }
+    .details-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    
+        <header>
+        <div class="logo">
+            <img src="https://html.rometheme.net/recode/image/logo.png" alt="Recode Logo">
+        </div>
+        <div class="nav">
+            <a href="http://127.0.0.1:3000/home.html?vscode-livepreview=true">Home</a>
+             <div class="dropdown">
+                <a href="http://127.0.0.1:3000/about.html?vscode-livepreview=true">About</a>
+                <div class="dropdown-content">
+                    <a href="http://127.0.0.1:3000/Career%20Support.html?vscode-livepreview=true">career support</a>
+                    <a href="http://127.0.0.1:3000/Frequently%20Asked%20Question.html?vscode-livepreview=true">FAQs</a>
+                    <a href="http://127.0.0.1:3000/404.HTML?vscode-livepreview=true">404</a>
+                </div>
+            </div>
+            <div class="dropdown">
+            <a href="http://127.0.0.1:3000/bootcamp.html?vscode-livepreview=true">Bootcamp</a>
+            <div class="dropdown-content">
+                    <a href="http://127.0.0.1:3000/Bootcamp%20Program.html?vscode-livepreview=true">Bootcamps</a>
+                    <a href="http://127.0.0.1:3000/bootcamp.html?vscode-livepreview=true">Bootcamp.Details</a>
+                    
+                </div>
+            </div>
+            <a href="http://127.0.0.1:3000/mentors.html?vscode-livepreview=true">Mentors</a>
+            <a href="http://127.0.0.1:3000/pricing.html?vscode-livepreview=true">Pricing</a>
+           <div class="dropdown">
+            <a href="http://127.0.0.1:3000/blog.html?vscode-livepreview=true">Blog</a>
+            <div class="dropdown-content">
+                    <a href="http://127.0.0.1:3000/blog.html?vscode-livepreview=true">Last article</a>
+                    <a href="http://127.0.0.1:3000/single.html?vscode-livepreview=true">Single post</a>
+                    
+                </div>
+            </div>
+            <a href="http://127.0.0.1:3000/contacts.html?vscode-livepreview=true" >Contact</a>
+        </div>
+        <div class="btns">
+            <a href="http://127.0.0.1:3000/bootcamp.html?vscode-livepreview=true" class="signup"><span>Sign Up</span></a>
+            <a href="http://127.0.0.1:3000/bootcamp.html?vscode-livepreview=true" class="login"><span>Login</span></a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="content">
+            <h1>Web Development</h1>
+            <h2>Fundamentals</h2>
+
+            <div class="breadcrumbs">
+                <span>Home</span>
+                <span class="active">Bootcamp Details</span>
+            </div>
+        </div>
+
+        <div class="hero-img">
+            <img src="https://html.rometheme.net/recode/image/img_banner.png" alt="Recode illustration">
+        </div>
+    </section>
+
+    <!-- Main Section -->
+    <section class="bootcamp">
+        <!-- Left Image -->
+        <div class="video-box">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200" alt="Student">
+
+            <div class="play-btn">
+                ▶
+            </div>
+        </div>
+
+        <!-- Right Content -->
+        <div class="content">
+            <span class="subtitle">How It Works?</span>
+
+            <h1>
+                Your Path to a Tech Career
+                Starts Here
+            </h1>
+
+            <p>
+                Follow our structured learning process from selecting your
+                course to landing your dream job with expert guidance and
+                hands-on experience.
+            </p>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Comprehensive Curriculum</h3>
+                    <p>
+                        Master the fundamentals of HTML,
+                        CSS, and JavaScript with structured lessons.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Beginner-Friendly Approach</h3>
+                    <p>
+                        Start from scratch and build your web
+                        development skills step by step.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Flexible Learning Options</h3>
+                    <p>
+                        Choose between online or in-person
+                        learning to fit your schedule.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Project-Based Learning</h3>
+                    <p>
+                        Build real-world projects to strengthen
+                        your portfolio and coding skills.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="hiw-container">
+
+            <div class="hiw-content">
+                <span class="hiw-tag">How It Works?</span>
+                <h1 class="hiw-heading">Your Path to a Tech Career Starts Here</h1>
+                <p class="hiw-description">
+                    This course is perfect for beginners who want to dive into coding. You'll learn to create and style
+                    web pages from scratch, understand the logic behind interactive websites, and build a solid
+                    foundation for advanced coding.
+                </p>
+
+                <div class="steps-list">
+                    <div class="step-item">
+                        <span class="step-number">01.</span>
+                        <p class="step-text">Learn the core technologies: <strong>HTML, CSS, and JavaScript.</strong>
+                        </p>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">02.</span>
+                        <p class="step-text">Understand how websites work and interact with users.</p>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-number">03.</span>
+                        <p class="step-text">Build your first responsive, functional web pages.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hiw-image-box">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800"
+                    alt="Student smiling at bootcamp">
+            </div>
+
+        </div>
+    </section>
+
+    <section class="bootcamp-hero">
+        <div class="hero-container">
+
+            <div class="hero-banner-frame">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200"
+                    alt="Students collaborating on laptop">
+            </div>
+
+            <div class="hero-text-content">
+                <h1 class="main-title">Web Development Fundamentals</h1>
+
+                <p class="summary-paragraph">
+                    The Web Development Fundamentals Bootcamp is designed to give beginners a comprehensive introduction
+                    to the world of coding. This course focuses on building foundational skills in HTML and
+                    JavaScript—key technologies used to create and style websites. Through hands-on lessons and
+                    interactive projects, participants learn how to build responsive, user-friendly web pages from
+                    scratch.
+                </p>
+
+                <p class="summary-paragraph">
+                    In addition to coding skills, the bootcamp emphasizes understanding how websites function and
+                    interact with users. Participants gain insights into web structure, styling principles, and dynamic
+                    interactivity, enabling them to create engaging web experiences. By the end of the program, you'll
+                    have a portfolio-ready project showcasing your ability to design and build a fully functional
+                    website.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="syllabus-section">
+        <div class="container">
+            <div class="syllabus-grid">
+                <div class="syllabus-image-box animate-on-scroll slide-left">
+                    <img src="https://html.rometheme.net/recode/image/img13.png" alt="Instructor Profile Portrait">
+                </div>
+                <div class="syllabus-content animate-on-scroll slide-right">
+                    <h2 class="syllabus-title">Syllabus Overview</h2>
+                    <div class="accordion-list">
+                        <div class="accordion-item active">
+                            <div class="accordion-header">
+                                <div class="header-main-info">
+                                    <span class="item-number">01.</span>
+                                    <h3>Week 1-2: HTML & CSS Essentials</h3>
+                                </div>
+                                <div class="accordion-icon"></div>
+                            </div>
+                            <div class="accordion-body">
+                                <ul>
+                                    <li>Introduction to HTML structure and semantics</li>
+                                    <li>Styling with CSS, layout techniques, and responsive design</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <div class="header-main-info">
+                                    <span class="item-number">02.</span>
+                                    <h3>Week 3-4: JavaScript Fundamentals</h3>
+                                </div>
+                                <div class="accordion-icon"></div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <div class="header-main-info">
+                                    <span class="item-number">03.</span>
+                                    <h3>Week 5-6: Intermediate JavaScript</h3>
+                                </div>
+                                <div class="accordion-icon"></div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <div class="header-main-info">
+                                    <span class="item-number">04.</span>
+                                    <h3>Week 7-8: Project Building</h3>
+                                </div>
+                                <div class="accordion-icon"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="details-section">
+        <div class="container">
+            <div class="details-grid">
+                <div class="schedule-column">
+                    <h3 class="section-subtitle">Learning Schedule</h3>
+                    <div class="schedule-list">
+                        <div class="schedule-day-group">
+                            <h4>Monday to Friday:</h4>
+                            <ul>
+                                <li><strong>Morning:</strong> Live lectures and Q&A sessions (9:00 AM - 12:00 PM)</li>
+                                <li><strong>Afternoon:</strong> Hands-on coding labs (1:00 PM - 4:00 PM)</li>
+                            </ul>
+                        </div>
+                        <div class="schedule-day-group">
+                            <h4>Saturday:</h4>
+                            <ul>
+                                <li>Project collaboration and feedback (10:00 AM - 2:00 PM)</li>
+                            </ul>
+                        </div>
+                        <div class="schedule-day-group">
+                            <h4>Sunday:</h4>
+                            <ul>
+                                <li>Self-paced learning and assignments</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topics-column">
+                    <h3 class="section-subtitle">Main Bootcamp Topics</h3>
+                    <div class="topics-list">
+                        <div class="topic-row">
+                            <div class="topic-arrow">↗️</div>
+                            <div class="topic-info">
+                                <h4>HTML & CSS:</h4>
+                                <p>Create structured and styled web pages.</p>
+                            </div>
+                        </div>
+                        <div class="topic-row highlighted">
+                            <div class="topic-arrow">↗️</div>
+                            <div class="topic-info">
+                                <h4>JavaScript Basics:</h4>
+                                <p>Learn programming fundamentals.</p>
+                            </div>
+                        </div>
+                        <div class="topic-row">
+                            <div class="topic-arrow">↗️</div>
+                            <div class="topic-info">
+                                <h4>Responsive Design:</h4>
+                                <p>Develop websites that work seamlessly across devices.</p>
+                            </div>
+                        </div>
+                        <div class="topic-row">
+                            <div class="topic-arrow">↗️</div>
+                            <div class="topic-info">
+                                <h4>Project Collaboration:</h4>
+                                <p>Work on team projects to simulate real-world scenarios.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">
+                Ready to Start Coding Your Future?
+            </h1>
+            <p class="hero-subtitle">
+                Join a community of aspiring developers and start your journey in tech.
+                Let's build something amazing together!
+            </p>
+            <a href="#" class="btn-get-in-touch">
+                Get In Touch
+            </a>
+        </div>
+    </section>
+
+    <footer class="footer-registration-container scroll-fade-up">
+        <div class="left">
+            <div>
+                <div class="links">
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Notice</a>
+                </div>
+                <div class="menu-wrapper">
+                    <div class="menu-grid">
+                        <p>Home</p>
+                        <p>About</p>
+                        <p>Bootcamp</p>
+                        <p>Mentors</p>
+                        <p>Pricing</p>
+                        <p>Blog</p>
+                        <p>Contact Us</p>
+                    </div>
+                    <div class="menu-grid">
+                        <p>Facebook</p>
+                        <p>Instagram</p>
+                        <p>Twitter</p>
+                        <p>LinkedIn</p>
+                    </div>
+                </div>
+            </div>
+            <div class="illustration">
+                <img src="https://html.rometheme.net/recode/image/img_banner.png" alt="Recode Platform Concept Art">
+            </div>
+        </div>
+
+        <div class="right">
+            <div class="form-card">
+                <h2>Start Your Coding Journey Today!</h2>
+                <form action="#" method="POST">
+                    <input type="text" placeholder="Your Full Name" required>
+                    <input type="email" placeholder="Your E-mail" required>
+                    <input type="tel" placeholder="Your Phone Number" required>
+                    <select required>
+                        <option value="" disabled selected>Select Bootcamp Program</option>
+                        <option value="beginner">Beginner Web Development</option>
+                        <option value="pro">Full-Stack Bootcamp Pro</option>
+                        <option value="ultimate">Ultimate Career Immersive</option>
+                    </select>
+                    <button type="submit">Register Now</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
